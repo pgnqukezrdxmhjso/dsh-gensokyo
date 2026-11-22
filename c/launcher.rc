@@ -1,0 +1,5 @@
+// 给启动器 exe 挂图标。编号 1 是最低的有效资源号，Windows 取 exe 图标时认它。
+// 由同目录的 build.mjs 先编译成 .res、再交给链接器，见那里的注释。
+#include <windows.h>
+
+1 ICON "ico.ico"

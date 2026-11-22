@@ -1,0 +1,63 @@
+{
+  "name": "dsh-gensokyo",
+  "description": "dsh 实例管理器：按实例隔离运行环境，实例可自由切换 dsh 版本 / A dsh instance manager: isolates a runtime per instance, and each instance can switch dsh versions freely",
+  "version": "0.1.0",
+  "license": "MIT",
+  "contributors": [
+    "pgnqukezrdxmhjso"
+  ],
+  "homepage": "https://github.com/pgnqukezrdxmhjso/dsh-gensokyo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pgnqukezrdxmhjso/dsh-gensokyo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pgnqukezrdxmhjso/dsh-gensokyo/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "instance-manager",
+    "version-manager"
+  ],
+  "type": "module",
+  "main": "./dist/main.mjs",
+  "exports": {
+    ".": "./dist/main.mjs"
+  },
+  "bin": {
+    "dsh-gensokyo": "./dist/main.mjs"
+  },
+  "files": [
+    "dist/*",
+    "c/launcher.c",
+    "c/launcher.rc",
+    "c/ico.ico",
+    "c/dsh-gensokyo.exe",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsdown",
+    "build:exe": "node c/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify": "pnpm -C ../dsh-pgnqukezrdxmhjso-base run verify",
+    "pub": "pnpm run build && pnpm login --registry=https://registry.npmjs.org && pnpm publish --registry=https://registry.npmjs.org --no-git-checks",
+    "pack": "pnpm run build && pnpm pack --pack-destination dist",
+    "gensokyo": "node --import tsx/esm src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/semver": "^7.8.0",
+    "dsh-pgnqukezrdxmhjso-base": "^0.2.0",
+    "tsdown": "^0.22.2",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.7.2",
+    "@xterm/headless": "^6.0.0",
+    "semver": "^7.7.2",
+    "undici": "^8.12.3"
+  }
+}

@@ -1,0 +1,9 @@
+# 本目录是一个独立项目，不是 dsh 工作区的成员。
+#
+# dsh 根的 pnpm-workspace.yaml 用 `packages/*/*` 也会匹配到本目录，pnpm 会因此把它当作工作区成员：
+# 依赖装到 dsh 检出根部、由根 lock 统一管理，本项目就没法脱离 dsh 单独安装运行。pnpm 以「离得最近的
+# pnpm-workspace.yaml」为工作区根，因此在这里声明一份空的成员表，pnpm 就把本目录当作独立根：依赖装在
+# 本目录的 node_modules 下，版本锁定在本目录的 pnpm-lock.yaml 里。
+packages: []
+minimumReleaseAgeExclude:
+  - dsh-pgnqukezrdxmhjso-base@0.2.0
